@@ -4,6 +4,7 @@ namespace sse{
 	SignalEngine::SignalEngine(EngineConfig config) : _engineConfig(config){}
 
 	bool SignalEngine::ingest_data(const IngestInput& input){
+		trigger_run_all_algos();
 		return 1;
 	}
 
@@ -12,7 +13,7 @@ namespace sse{
 	}
 
 	std::vector<Order> SignalEngine::trigger_run_all_algos(){
-		return {};
+		return dispatcher.trigger_run_all_algos();
 	}
 
 	bool Dispatcher::subscribe(Algo* algo){
@@ -22,5 +23,12 @@ namespace sse{
 
 	bool SignalEngine::subscribe(Algo* algo){
 		return dispatcher.subscribe(algo);
+	}
+
+	std::vector<Order> Dispatcher::trigger_run_all_algos(){
+		for (const auto& algo : subscribers){
+			algo->on_market_update();
+		}
+		return {};
 	}
 }

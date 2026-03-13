@@ -25,7 +25,7 @@ void ingest_basic_test(){
     const sse::IngestInput input{"website1", now_ms, "league1", "game1",
                                     "team1", "team2", sse::BetType::Moneyline, 2.0, 123.23, 2.0, 213.2};
     sse::IngestResult output = sse::ingest_tick(input);
-    std::cout << (output == sse::IngestResult::Accepted) << "\n";
+    std::cout << ((output == sse::IngestResult::Accepted) ? "Passed\n" : "Failed\n");
 }
 
 void ingest_expired_test(){
@@ -36,7 +36,7 @@ void ingest_expired_test(){
     const sse::IngestInput input{"website1", now_ms - 2000, "league1", "game1",
                                     "team1", "team2", sse::BetType::Moneyline, 2.0, 123.23, 2.0, 213.2};
     sse::IngestResult output = sse::ingest_tick(input);
-    std::cout << (output == sse::IngestResult::RejectedStale) << "\n";
+    std::cout << ((output == sse::IngestResult::RejectedStale) ? "Passed\n" : "Failed\n");
 }
 
 int main(){

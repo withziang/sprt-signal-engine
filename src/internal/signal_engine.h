@@ -21,6 +21,7 @@ namespace sse{
 	class Dispatcher{
 	public:
 		bool subscribe(Algo* algo);
+		std::vector<Order> trigger_run_all_algos();
 	private:
 		std::vector<Algo*> subscribers;
 	};
