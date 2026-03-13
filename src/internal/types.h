@@ -1,4 +1,5 @@
 #pragma once
+#include <sse/types.h>
 
 namespace sse{
     enum class Signal{
@@ -13,10 +14,14 @@ namespace sse{
     };
 
     struct MarketKey{
-
+        MarketKey(const IngestInput& input){}
+        bool operator==(const MarketKey& other) const{
+            return true;
+        }
     };
 
     struct Price{
-        
+        Price() = default;
+        Price(const IngestInput& input){}
     };
 }

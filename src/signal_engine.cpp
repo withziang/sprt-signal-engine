@@ -4,6 +4,7 @@ namespace sse{
 	SignalEngine::SignalEngine(EngineConfig config) : _engineConfig(config){}
 
 	bool SignalEngine::ingest_data(const IngestInput& input){
+		marketKey2Price[MarketKey(input)] = Price(input);
 		trigger_run_all_algos();
 		return 1;
 	}
