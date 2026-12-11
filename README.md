@@ -1,7 +1,7 @@
 # Sport betting signal engine
 A high-performance C++ library that ingests real-time sports betting market data and produces deterministic arbitrage signals with low latency and predictable behavior.
 
-*No Ai code*
+*No Ai code, honnestly not finished, but u get the idea*
 
 ## Run tests for this library
 - install cmake
